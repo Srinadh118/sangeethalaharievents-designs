@@ -1,16 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Outfit", sans-serif;
+  --font-script: "Pinyon Script", cursive;
   
-  --color-luxury-burgundy: #561122;
+  --color-luxury-burgundy: #400612; /* Darker, richer burgundy */
+  --color-luxury-burgundy-light: #5C1527;
   --color-luxury-gold: #C5A059;
-  --color-luxury-gold-light: #F3EAD8;
-  --color-luxury-cream: #FAF8F5;
-  --color-luxury-charcoal: #2A2A2A;
+  --color-luxury-gold-dark: #A58039;
+  --color-luxury-gold-light: #F4EAD4;
+  --color-luxury-cream: #FCFAF6; /* Lighter, cleaner cream */
+  --color-luxury-charcoal: #232323;
   --color-luxury-sand: #EFECE6;
+  --color-luxury-dust: #E6E1D6;
 }
 
 /* Custom base and global styles */
@@ -20,13 +24,18 @@ body {
   background-color: var(--color-luxury-sand);
   margin: 0;
   padding: 0;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.5s ease;
 }
 
-/* Typography elements */
+/* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+}
+
+/* Custom font-script class */
+.font-script {
+  font-family: var(--font-script), cursive;
 }
 
 /* Page Mode - Master containers */
@@ -38,7 +47,7 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Web Scroll Mode */
@@ -52,14 +61,14 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (min-width: 1024px) {
   .view-scroll .profile-page {
-    padding: 6rem 5rem;
+    padding: 6rem 6rem;
   }
 }
 
 /* PDF Page Preview Mode (Screen A4 Simulation) */
 .view-preview {
   padding-top: 5rem;
-  padding-bottom: 3rem;
+  padding-bottom: 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -72,8 +81,8 @@ h1, h2, h3, h4, h5, h6 {
   min-height: 297mm;
   max-height: 297mm;
   padding: 3rem;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.12), 0 0 40px rgba(86, 17, 34, 0.02);
-  border: 1px solid rgba(86, 17, 34, 0.06);
+  box-shadow: 0 35px 80px -20px rgba(86, 17, 34, 0.12), 0 0 40px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(197, 160, 89, 0.25);
   border-radius: 4px;
 }
 
@@ -95,15 +104,29 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Editorial details */
 .editorial-border {
-  border: 1px solid rgba(197, 160, 89, 0.3);
+  border: 1px solid rgba(197, 160, 89, 0.22);
   position: absolute;
   top: 1.5rem;
   left: 1.5rem;
   right: 1.5rem;
   bottom: 1.5rem;
   pointer-events: none;
-  z-index: 10;
+  z-index: 25;
 }
+
+/* Custom Editorial Print/Registration Crosshairs */
+.print-mark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(197, 160, 89, 0.4);
+  pointer-events: none;
+  z-index: 26;
+}
+.print-mark-tl { top: 1rem; left: 1rem; border-top: 1px solid; border-left: 1px solid; }
+.print-mark-tr { top: 1rem; right: 1rem; border-top: 1px solid; border-right: 1px solid; }
+.print-mark-bl { bottom: 1rem; left: 1rem; border-bottom: 1px solid; border-left: 1px solid; }
+.print-mark-br { bottom: 1rem; right: 1rem; border-bottom: 1px solid; border-right: 1px solid; }
 
 @media (max-width: 840px) {
   .editorial-border {
@@ -111,6 +134,9 @@ h1, h2, h3, h4, h5, h6 {
     left: 0.75rem;
     right: 0.75rem;
     bottom: 0.75rem;
+  }
+  .print-mark {
+    display: none;
   }
 }
 
@@ -160,7 +186,7 @@ h1, h2, h3, h4, h5, h6 {
     page-break-inside: avoid !important;
     float: none !important;
     position: relative !important;
-    background-color: #FAF8F5 !important;
+    background-color: #FCFAF6 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
@@ -172,7 +198,7 @@ h1, h2, h3, h4, h5, h6 {
     left: 1.5rem !important;
     right: 1.5rem !important;
     bottom: 1.5rem !important;
-    border: 1px solid rgba(197, 160, 89, 0.4) !important;
+    border: 1px solid rgba(197, 160, 89, 0.3) !important;
   }
 }
 
@@ -191,12 +217,64 @@ h1, h2, h3, h4, h5, h6 {
   background: #3c0c17;
 }
 
-/* Utilities for animations */
-.hover-zoom-img:hover {
-  transform: scale(1.03);
+/* Subtle editorial gridlines background overlay */
+.luxury-gridlines {
+  background-image: 
+    linear-gradient(to right, rgba(197, 160, 89, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 160, 89, 0.04) 1px, transparent 1px);
+  background-size: 5% 5%;
 }
 
-.wave-accent {
-  background: radial-gradient(circle at 50% 120%, transparent 10px, var(--color-luxury-gold) 11px, var(--color-luxury-gold) 12px, transparent 13px);
-  background-size: 20px 20px;
+/* Responsive Clip Paths for Fluid Images */
+/* Beautiful Roman Archway shape */
+.clip-luxury-arch {
+  clip-path: ellipse(50% 60% at 50% 40%);
+  border-radius: 300px 300px 0 0; /* Fallback + visual elegance boost */
+}
+
+/* Asymmetric leaf shape */
+.clip-petal-asymmetric {
+  border-radius: 65% 35% 75% 25% / 60% 40% 60% 40%;
+}
+
+.clip-organic-fluid-1 {
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.clip-organic-fluid-2 {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+.clip-organic-fluid-3 {
+  border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
+}
+
+/* Interactive zoom hover effect */
+.hover-zoom-img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-zoom-img:hover {
+  transform: scale(1.04);
+}
+
+/* Subtle line-tracing shimmer keyframe */
+@keyframes shimmerLine {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-shimmer-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: shimmerLine 10s linear infinite;
+}
+
+/* Watermark/Signature Overlay class */
+.luxury-signature-bg {
+  font-family: var(--font-script);
+  color: rgba(197, 160, 89, 0.035);
+  font-size: 9rem;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
 }
