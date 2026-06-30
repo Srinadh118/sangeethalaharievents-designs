@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sangeetha Lahari Events — Company Profile</title>
+  </head>
+  <body>
+    <!-- Floating Controller (Hidden when Printing) -->
+    <div class="no-print fixed top-4 right-4 z-50 flex items-center gap-3 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-full shadow-lg border border-luxury-gold/20">
+      <div class="flex items-center gap-2 border-r border-luxury-gold/20 pr-3 mr-1">
+        <span class="text-xs font-semibold tracking-wider text-luxury-burgundy uppercase">Layout Mode</span>
+        <button id="toggle-view" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-luxury-gold" role="switch" aria-checked="false">
+          <span class="sr-only">Toggle view mode</span>
+          <span aria-hidden="true" id="toggle-dot" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+        </button>
+        <span id="view-label" class="text-xs font-medium text-luxury-charcoal w-16">Scroll View</span>
+      </div>
+      <button id="btn-print" class="flex items-center gap-1.5 bg-luxury-burgundy text-white hover:bg-luxury-burgundy/90 transition-colors px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase cursor-pointer">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+        </svg>
+        Export PDF
+      </button>
+    </div>
+
+    <!-- App Container (Scroll View by default) -->
+    <div id="app" class="view-scroll">
+      
+      <!-- PAGE 1: COVER PAGE -->
+      <section class="profile-page" id="page-1">
+        <div class="editorial-border"></div>
+        
+        <!-- 70% Hero Image Section -->
+        <div class="relative w-full h-[65%] overflow-hidden group">
+          <img src="/cover_event_bg.png" alt="Sangeetha Lahari Grand Event Setup" class="w-full h-full object-cover transition-transform duration-1000 ease-out hover-zoom-img" />
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-cream via-transparent to-black/30"></div>
+          
+          <!-- Top Left Small Tagline/Est. -->
+          <div class="absolute top-8 left-8 text-white z-20">
+            <p class="text-xs font-bold tracking-widest uppercase opacity-90">ESTABLISHED 1995</p>
+          </div>
+        </div>
+
+        <!-- 20% Branding Section -->
+        <div class="flex flex-col items-center justify-center text-center px-8 py-6 z-20">
+          <span class="text-luxury-gold font-serif text-lg md:text-xl tracking-[0.2em] mb-2 uppercase">Sangeetha Lahari</span>
+          <h1 class="text-3xl md:text-5xl font-bold text-luxury-burgundy leading-tight max-w-2xl font-serif">
+            Where Celebrations Come Alive
+          </h1>
+          <p class="text-xs md:text-sm font-medium tracking-[0.1em] text-luxury-gold uppercase mt-3 italic font-serif">
+            Crafting Extraordinary Events & Live Experiences
+          </p>
+          <div class="w-12 h-[1px] bg-luxury-gold mt-4"></div>
+        </div>
+
+        <!-- 10% Contact & Legacy Banner -->
+        <div class="border-t border-luxury-gold/20 mx-8 pb-8 pt-4 flex flex-row items-center justify-between text-xs text-luxury-charcoal z-20">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-bold text-luxury-burgundy tracking-wide uppercase">30+ Years Legacy</span>
+            <span class="opacity-80">Hyderabad, TS, India</span>
+          </div>
+          <div class="flex items-center gap-6">
+            <div class="flex flex-col text-right">
+              <span class="font-semibold tracking-wide uppercase text-luxury-gold">Explore More</span>
+              <a href="https://sangeethalahari.com" target="_blank" class="hover:text-luxury-burgundy transition-colors opacity-80">sangeethalahari.com</a>
+            </div>
+            <!-- Clean SVG Vector QR Code -->
+            <div class="w-10 h-10 border border-luxury-gold/30 p-0.5 bg-white shadow-xs rounded-xs flex items-center justify-center" title="Scan to visit website">
+              <svg viewBox="0 0 29 29" class="w-full h-full text-luxury-burgundy" fill="currentColor">
+                <!-- Positioning Finder Pattern Top-Left -->
+                <rect x="0" y="0" width="7" height="7"/>
+                <rect x="1" y="1" width="5" height="5" fill="white"/>
+                <rect x="2" y="2" width="3" height="3"/>
+                <!-- Positioning Finder Pattern Top-Right -->
+                <rect x="22" y="0" width="7" height="7"/>
+                <rect x="23" y="1" width="5" height="5" fill="white"/>
+                <rect x="24" y="2" width="3" height="3"/>
+                <!-- Positioning Finder Pattern Bottom-Left -->
+                <rect x="0" y="22" width="7" height="7"/>
+                <rect x="1" y="23" width="5" height="5" fill="white"/>
+                <rect x="2" y="24" width="3" height="3"/>
+                <!-- Mock QR Bits (Elegant Minimalist Dots Grid) -->
+                <rect x="9" y="1" width="2" height="2"/><rect x="13" y="0" width="2" height="1"/><rect x="17" y="2" width="1" height="2"/>
+                <rect x="9" y="5" width="3" height="1"/><rect x="14" y="4" width="2" height="2"/><rect x="19" y="5" width="2" height="1"/>
+                <rect x="2" y="9" width="2" height="2"/><rect x="6" y="10" width="1" height="3"/><rect x="9" y="9" width="3" height="3"/>
+                <rect x="14" y="10" width="2" height="2"/><rect x="18" y="9" width="2" height="1"/><rect x="22" y="9" width="3" height="2"/>
+                <rect x="1" y="14" width="3" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="10" y="14" width="2" height="3"/>
+                <rect x="15" y="13" width="3" height="2"/><rect x="20" y="15" width="2" height="1"/><rect x="25" y="14" width="2" height="2"/>
+                <rect x="9" y="22" width="2" height="2"/><rect x="13" y="24" width="3" height="2"/><rect x="18" y="23" width="2" height="3"/>
+                <rect x="23" y="22" width="2" height="2"/><rect x="26" y="25" width="2" height="2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: ABOUT US -->
+      <section class="profile-page" id="page-2">
+        <div class="editorial-border"></div>
+        
+        <!-- Header -->
+        <div class="px-8 pt-8 flex items-center justify-between z-20">
+          <span class="text-[10px] font-bold tracking-[0.25em] text-luxury-gold uppercase">01 / INTRODUCTION</span>
+          <div class="w-16 h-[1px] bg-luxury-gold/30"></div>
+        </div>
+
+        <!-- 2-Column Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-8 my-auto z-20">
+          
+          <!-- Left: Story & Stats -->
+          <div class="flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold text-luxury-burgundy mb-4 leading-tight">
+                Our Legacy of Creating Extraordinary Memories
+              </h2>
+              <p class="text-xs md:text-sm text-luxury-charcoal/80 leading-relaxed font-light mb-6">
+                For over three decades, Sangeetha Lahari Events has been the pulse of premier celebrations in Hyderabad. What started as a passion for live musical performance has blossomed into an end-to-end, ultra-premium event architecture firm. We blend artistic live performances, meticulous logistics, and spectacular staging. Trusted by elite brands and families, our commitment remains simple: to capture the unique soul of your celebration and stage it with visual mastery and emotional depth.
+              </p>
+            </div>
+
+            <!-- Statistics Grid (30% Visual weight) -->
+            <div class="grid grid-cols-2 gap-4 border-t border-luxury-gold/20 pt-4">
+              <div class="flex flex-col">
+                <span class="text-2xl md:text-3xl font-bold text-luxury-burgundy font-serif">30+</span>
+                <span class="text-[10px] tracking-wider text-luxury-gold font-semibold uppercase">Years Experience</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-2xl md:text-3xl font-bold text-luxury-burgundy font-serif">500+</span>
+                <span class="text-[10px] tracking-wider text-luxury-gold font-semibold uppercase">Events Managed</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-2xl md:text-3xl font-bold text-luxury-burgundy font-serif">100+</span>
+                <span class="text-[10px] tracking-wider text-luxury-gold font-semibold uppercase">Corporate Clients</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-2xl md:text-3xl font-bold text-luxury-burgundy font-serif">4.8★</span>
+                <span class="text-[10px] tracking-wider text-luxury-gold font-semibold uppercase">Google Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Why Choose Us & CEO Profile -->
+          <div class="flex flex-col justify-between">
+            <!-- Why Choose Us -->
+            <div>
+              <h3 class="text-xs font-bold text-luxury-burgundy tracking-[0.2em] uppercase mb-4">Why Partners Choose Us</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3.5 text-xs text-luxury-charcoal/95">
+                <div class="flex items-center gap-2">
+                  <span class="text-luxury-gold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></span>
+                  <span class="font-medium">Complete Event Management</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-luxury-gold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></span>
+                  <span class="font-medium">Professional Artists</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-luxury-gold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></span>
+                  <span class="font-medium">Creative Concepts</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-luxury-gold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></span>
+                  <span class="font-medium">Customized Events</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-luxury-gold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></span>
+                  <span class="font-medium">Trusted by Leading Brands</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-luxury-gold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></span>
+                  <span class="font-medium">End-to-End Execution</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CEO block -->
+            <div class="flex items-center gap-4 bg-luxury-gold/5 p-4 border-l-2 border-luxury-gold mt-6">
+              <div class="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 border border-luxury-gold/20">
+                <img src="/ceo_suresh.png" alt="Mr. Suresh, Founder" class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-luxury-burgundy">Mr. Suresh</span>
+                <span class="text-[10px] tracking-wide text-luxury-gold font-semibold uppercase">Founder & Chief Organizer</span>
+                <span class="text-[10px] italic text-luxury-charcoal/70 mt-0.5">"We don't build events, we craft milestones."</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="px-8 pb-8 flex items-center justify-between text-[10px] text-luxury-charcoal/60 z-20">
+          <span>Sangeetha Lahari Events</span>
+          <span>Quality • Experience • Artistry</span>
+        </div>
+      </section>
+
+      <!-- PAGE 3: SERVICES & ENTERTAINMENT -->
+      <section class="profile-page" id="page-3">
+        <div class="editorial-border"></div>
+
+        <!-- Header -->
+        <div class="px-8 pt-8 flex items-center justify-between z-20">
+          <span class="text-[10px] font-bold tracking-[0.25em] text-luxury-gold uppercase">02 / CORE PILLARS</span>
+          <div class="w-16 h-[1px] bg-luxury-gold/30"></div>
+        </div>
+
+        <!-- Asymmetric layout of four pillars -->
+        <div class="grid grid-cols-2 grid-rows-2 gap-4 px-8 my-auto z-20 h-[72%]">
+          
+          <!-- Weddings Card (Large visual weight) -->
+          <div class="relative rounded-lg overflow-hidden group flex flex-col justify-end p-4 border border-luxury-gold/10">
+            <img src="/wedding_pillar.png" alt="Weddings" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover-zoom-img" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"></div>
+            <div class="relative text-white z-20">
+              <span class="text-[9px] font-bold tracking-widest text-luxury-gold uppercase">PILLAR 01</span>
+              <h3 class="text-base font-bold font-serif mb-1 tracking-wide">Weddings</h3>
+              <p class="text-[9px] leading-relaxed text-white/80 line-clamp-2">
+                Planning • Reception • Engagement • Haldi • Mehendi • Decoration
+              </p>
+            </div>
+          </div>
+
+          <!-- Entertainment Card (Hero star pillar, matches branding concept) -->
+          <div class="relative rounded-lg overflow-hidden group flex flex-col justify-end p-4 border border-luxury-gold/10 row-span-2">
+            <img src="/entertainment_pillar.png" alt="Entertainment" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover-zoom-img" />
+            <div class="absolute inset-0 bg-gradient-to-t from-luxury-burgundy/95 via-black/40 to-transparent"></div>
+            <div class="relative text-white z-20">
+              <span class="inline-block bg-luxury-gold text-luxury-burgundy text-[8px] font-bold tracking-widest px-2 py-0.5 rounded-full mb-1 uppercase">★ THE SOUL</span>
+              <h3 class="text-lg md:text-xl font-bold font-serif mb-2 tracking-wide text-white">Live Entertainment</h3>
+              <div class="w-8 h-[1px] bg-luxury-gold mb-2"></div>
+              <ul class="text-[10px] space-y-1 text-white/90">
+                <li class="flex items-center gap-1.5"><span class="text-luxury-gold">•</span> Live Singing Performances</li>
+                <li class="flex items-center gap-1.5"><span class="text-luxury-gold">•</span> Celebrity Artists & DJs</li>
+                <li class="flex items-center gap-1.5"><span class="text-luxury-gold">•</span> High-Energy Dance Groups</li>
+                <li class="flex items-center gap-1.5"><span class="text-luxury-gold">•</span> Live Orchestra & Bands</li>
+                <li class="flex items-center gap-1.5"><span class="text-luxury-gold">•</span> Anchors & Cultural Shows</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Corporate Events Card -->
+          <div class="relative rounded-lg overflow-hidden group flex flex-col justify-end p-4 border border-luxury-gold/10">
+            <img src="/corporate_pillar.png" alt="Corporate Events" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover-zoom-img" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"></div>
+            <div class="relative text-white z-20">
+              <span class="text-[9px] font-bold tracking-widest text-luxury-gold uppercase">PILLAR 02</span>
+              <h3 class="text-base font-bold font-serif mb-1 tracking-wide">Corporate Events</h3>
+              <p class="text-[9px] leading-relaxed text-white/80 line-clamp-2">
+                Conferences • Annual Days • Product Launches • Award Ceremonies • Gala Events
+              </p>
+            </div>
+          </div>
+
+          <!-- Social Celebrations Card -->
+          <div class="relative rounded-lg overflow-hidden group flex flex-col justify-end p-4 border border-luxury-gold/10">
+            <img src="/cta_bg.png" alt="Social Celebrations" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover-zoom-img" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"></div>
+            <div class="relative text-white z-20">
+              <span class="text-[9px] font-bold tracking-widest text-luxury-gold uppercase">PILLAR 03</span>
+              <h3 class="text-base font-bold font-serif mb-1 tracking-wide">Social Celebrations</h3>
+              <p class="text-[9px] leading-relaxed text-white/80 line-clamp-2">
+                Birthdays • Anniversaries • Baby Showers • Housewarmings • Private Soirees
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Info -->
+        <div class="px-8 pb-8 flex items-center justify-between text-[10px] text-luxury-charcoal/60 z-20">
+          <span>Sangeetha Lahari Events</span>
+          <span>Expertise Across All Event Dimensions</span>
+        </div>
+      </section>
+
+      <!-- PAGE 4: PORTFOLIO & TESTIMONIAL -->
+      <section class="profile-page" id="page-4">
+        <div class="editorial-border"></div>
+
+        <!-- Header -->
+        <div class="px-8 pt-8 flex items-center justify-between z-20">
+          <span class="text-[10px] font-bold tracking-[0.25em] text-luxury-gold uppercase">03 / PORTFOLIO & REVIEWS</span>
+          <div class="w-16 h-[1px] bg-luxury-gold/30"></div>
+        </div>
+
+        <!-- Portfolio Content (80% weight) -->
+        <div class="px-8 my-auto z-20 flex flex-col gap-6">
+          
+          <!-- Category Grid / Visual Collage -->
+          <div>
+            <h3 class="text-[10px] font-bold text-luxury-burgundy tracking-widest uppercase mb-3 text-center">Featured Categories</h3>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-luxury-gold/5 border border-luxury-gold/15 py-3 rounded hover:bg-luxury-burgundy hover:text-white transition-all duration-300">
+                <span class="block text-xs font-semibold uppercase tracking-wider">Weddings</span>
+                <span class="text-[8px] text-luxury-gold uppercase font-medium">Receptions</span>
+              </div>
+              <div class="bg-luxury-gold/5 border border-luxury-gold/15 py-3 rounded hover:bg-luxury-burgundy hover:text-white transition-all duration-300">
+                <span class="block text-xs font-semibold uppercase tracking-wider">Corporate</span>
+                <span class="text-[8px] text-luxury-gold uppercase font-medium">Stage Shows</span>
+              </div>
+              <div class="bg-luxury-gold/5 border border-luxury-gold/15 py-3 rounded hover:bg-luxury-burgundy hover:text-white transition-all duration-300">
+                <span class="block text-xs font-semibold uppercase tracking-wider">Entertainment</span>
+                <span class="text-[8px] text-luxury-gold uppercase font-medium">Live Music</span>
+              </div>
+              <div class="bg-luxury-gold/5 border border-luxury-gold/15 py-3 rounded hover:bg-luxury-burgundy hover:text-white transition-all duration-300">
+                <span class="block text-xs font-semibold uppercase tracking-wider">Stage & Light</span>
+                <span class="text-[8px] text-luxury-gold uppercase font-medium">LED Displays</span>
+              </div>
+              <div class="bg-luxury-gold/5 border border-luxury-gold/15 py-3 rounded hover:bg-luxury-burgundy hover:text-white transition-all duration-300">
+                <span class="block text-xs font-semibold uppercase tracking-wider">Decoration</span>
+                <span class="text-[8px] text-luxury-gold uppercase font-medium">Floral Mandap</span>
+              </div>
+              <div class="bg-luxury-gold/5 border border-luxury-gold/15 py-3 rounded hover:bg-luxury-burgundy hover:text-white transition-all duration-300">
+                <span class="block text-xs font-semibold uppercase tracking-wider">Celebrity</span>
+                <span class="text-[8px] text-luxury-gold uppercase font-medium">Star Casting</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trusted By (Logos Section) -->
+          <div class="border-t border-b border-luxury-gold/20 py-3.5 flex flex-col items-center">
+            <h4 class="text-[9px] font-bold text-luxury-gold tracking-[0.2em] uppercase mb-2">Trusted By Leading Entities</h4>
+            <div class="flex items-center justify-center gap-10 font-serif text-sm font-bold tracking-wider text-luxury-burgundy/60 italic">
+              <span class="hover:text-luxury-burgundy transition-colors">Yash Group</span>
+              <span class="hover:text-luxury-burgundy transition-colors text-base font-extrabold not-italic tracking-normal">SBI</span>
+              <span class="hover:text-luxury-burgundy transition-colors text-base font-semibold">Dr. Reddy's</span>
+            </div>
+          </div>
+
+          <!-- Testimonial (20% weight) -->
+          <div class="max-w-xl mx-auto text-center px-4">
+            <div class="text-luxury-gold text-sm tracking-widest mb-1.5">★★★★★</div>
+            <p class="font-serif italic text-xs leading-relaxed text-luxury-charcoal/90">
+              "They don't just organize events—Sangeetha Lahari creates experiences that live in your memory forever. The coordination, the live singers, and the sheer production value for our corporate annual meet left everyone absolutely spellbound."
+            </p>
+            <span class="block text-[9px] font-semibold text-luxury-burgundy uppercase tracking-widest mt-2">
+              &mdash; General Manager, Dr. Reddy's Laboratories
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Footer Info -->
+        <div class="px-8 pb-8 flex items-center justify-between text-[10px] text-luxury-charcoal/60 z-20">
+          <span>Sangeetha Lahari Events</span>
+          <span>Proof of Excellence in Hyderabad</span>
+        </div>
+      </section>
+
+      <!-- PAGE 5: CTA & CONTACT -->
+      <section class="profile-page" id="page-5">
+        <div class="editorial-border"></div>
+
+        <!-- 60% CTA Split Image Header -->
+        <div class="relative w-full h-[52%] overflow-hidden group">
+          <img src="/cta_bg.png" alt="Grand Finale Celebration" class="w-full h-full object-cover transition-transform duration-1000 ease-out hover-zoom-img" />
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-cream via-black/20 to-black/45"></div>
+          
+          <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
+            <span class="text-luxury-gold text-[10px] font-bold tracking-[0.3em] uppercase mb-2">LET'S COLLABORATE</span>
+            <h2 class="text-2xl md:text-4xl font-bold font-serif text-white leading-tight max-w-lg mb-2">
+              Every Celebration Deserves To Be Remembered.
+            </h2>
+            <p class="text-white/80 text-[10px] max-w-sm tracking-wide leading-relaxed font-light">
+              We translate your dreams into visual milestones. Speak to our team and let us craft your spectacular day.
+            </p>
+          </div>
+        </div>
+
+        <!-- 40% Contact Details & QR codes -->
+        <div class="grid grid-cols-2 gap-8 px-8 py-6 z-20 my-auto">
+          
+          <!-- Contact Numbers -->
+          <div class="flex flex-col justify-center gap-3">
+            <div>
+              <span class="text-[9px] font-bold text-luxury-gold tracking-widest uppercase block mb-1">Direct Hotline</span>
+              <a href="tel:+919876543210" class="text-sm font-semibold text-luxury-burgundy hover:underline block">+91 98765 43210</a>
+              <a href="tel:+919876543211" class="text-sm font-semibold text-luxury-burgundy hover:underline block">+91 98765 43211</a>
+            </div>
+            <div>
+              <span class="text-[9px] font-bold text-luxury-gold tracking-widest uppercase block mb-1">Email Queries</span>
+              <a href="mailto:info@sangeethalahari.com" class="text-xs font-semibold text-luxury-charcoal/90 hover:text-luxury-burgundy block">info@sangeethalahari.com</a>
+            </div>
+            <div>
+              <span class="text-[9px] font-bold text-luxury-gold tracking-widest uppercase block mb-1">Corporate Address</span>
+              <p class="text-[10px] text-luxury-charcoal/80 leading-relaxed">
+                Plot No. 42, Premium Jubilee Hills, Phase II,<br />Hyderabad, Telangana 500033
+              </p>
+            </div>
+          </div>
+
+          <!-- QRs and Social Linkings -->
+          <div class="flex items-center justify-end gap-6">
+            <!-- QR Website -->
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 border border-luxury-gold/30 p-1 bg-white shadow-xs rounded flex items-center justify-center">
+                <svg viewBox="0 0 29 29" class="w-full h-full text-luxury-burgundy" fill="currentColor">
+                  <!-- QR Finder Top-Left -->
+                  <rect x="0" y="0" width="7" height="7"/>
+                  <rect x="1" y="1" width="5" height="5" fill="white"/>
+                  <rect x="2" y="2" width="3" height="3"/>
+                  <!-- QR Finder Top-Right -->
+                  <rect x="22" y="0" width="7" height="7"/>
+                  <rect x="23" y="1" width="5" height="5" fill="white"/>
+                  <rect x="24" y="2" width="3" height="3"/>
+                  <!-- QR Finder Bottom-Left -->
+                  <rect x="0" y="22" width="7" height="7"/>
+                  <rect x="1" y="23" width="5" height="5" fill="white"/>
+                  <rect x="2" y="24" width="3" height="3"/>
+                  <!-- QR Bits -->
+                  <rect x="9" y="1" width="2" height="2"/><rect x="13" y="0" width="2" height="1"/><rect x="17" y="2" width="1" height="2"/>
+                  <rect x="9" y="5" width="3" height="1"/><rect x="14" y="4" width="2" height="2"/><rect x="19" y="5" width="2" height="1"/>
+                  <rect x="2" y="9" width="2" height="2"/><rect x="6" y="10" width="1" height="3"/><rect x="9" y="9" width="3" height="3"/>
+                  <rect x="14" y="10" width="2" height="2"/><rect x="22" y="9" width="3" height="2"/>
+                  <rect x="1" y="14" width="3" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="15" y="13" width="3" height="2"/>
+                  <rect x="9" y="22" width="2" height="2"/><rect x="13" y="24" width="3" height="2"/><rect x="23" y="22" width="2" height="2"/>
+                </svg>
+              </div>
+              <span class="text-[8px] font-bold text-luxury-gold tracking-widest uppercase">Website</span>
+            </div>
+
+            <!-- QR WhatsApp -->
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 border border-luxury-gold/30 p-1 bg-white shadow-xs rounded flex items-center justify-center">
+                <svg viewBox="0 0 29 29" class="w-full h-full text-green-700" fill="currentColor">
+                  <!-- QR Finder Top-Left -->
+                  <rect x="0" y="0" width="7" height="7"/>
+                  <rect x="1" y="1" width="5" height="5" fill="white"/>
+                  <rect x="2" y="2" width="3" height="3"/>
+                  <!-- QR Finder Top-Right -->
+                  <rect x="22" y="0" width="7" height="7"/>
+                  <rect x="23" y="1" width="5" height="5" fill="white"/>
+                  <rect x="24" y="2" width="3" height="3"/>
+                  <!-- QR Finder Bottom-Left -->
+                  <rect x="0" y="22" width="7" height="7"/>
+                  <rect x="1" y="23" width="5" height="5" fill="white"/>
+                  <rect x="2" y="24" width="3" height="3"/>
+                  <!-- QR Bits (Different Pattern for WhatsApp) -->
+                  <rect x="10" y="2" width="2" height="1"/><rect x="14" y="2" width="1" height="3"/><rect x="18" y="1" width="2" height="2"/>
+                  <rect x="8" y="6" width="3" height="1"/><rect x="15" y="6" width="2" height="2"/><rect x="20" y="4" width="1" height="2"/>
+                  <rect x="3" y="8" width="2" height="2"/><rect x="7" y="9" width="2" height="2"/><rect x="11" y="8" width="2" height="3"/>
+                  <rect x="13" y="11" width="3" height="2"/><rect x="19" y="8" width="2" height="2"/><rect x="24" y="8" width="2" height="3"/>
+                  <rect x="2" y="13" width="2" height="2"/><rect x="5" y="15" width="2" height="2"/><rect x="14" y="14" width="3" height="2"/>
+                  <rect x="10" y="23" width="2" height="2"/><rect x="15" y="22" width="2" height="2"/><rect x="19" y="24" width="2" height="2"/>
+                </svg>
+              </div>
+              <span class="text-[8px] font-bold text-luxury-gold tracking-widest uppercase">WhatsApp Chat</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="px-8 pb-8 flex items-center justify-between text-[10px] text-luxury-charcoal/60 z-20">
+          <div class="flex items-center gap-3">
+            <span>© 2026 Sangeetha Lahari Events</span>
+            <span class="text-luxury-gold/50">•</span>
+            <span>sangeethalahari.com</span>
+          </div>
+          <!-- Simple social text indicators -->
+          <div class="flex items-center gap-3 font-semibold text-luxury-burgundy">
+            <a href="#" class="hover:text-luxury-gold transition-colors">FB</a>
+            <a href="#" class="hover:text-luxury-gold transition-colors">IG</a>
+            <a href="#" class="hover:text-luxury-gold transition-colors">IN</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+

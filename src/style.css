@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", sans-serif;
+  
+  --color-luxury-burgundy: #561122;
+  --color-luxury-gold: #C5A059;
+  --color-luxury-gold-light: #F3EAD8;
+  --color-luxury-cream: #FAF8F5;
+  --color-luxury-charcoal: #2A2A2A;
+  --color-luxury-sand: #EFECE6;
+}
+
+/* Custom base and global styles */
+body {
+  font-family: var(--font-sans);
+  color: var(--color-luxury-charcoal);
+  background-color: var(--color-luxury-sand);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease;
+}
+
+/* Typography elements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+/* Page Mode - Master containers */
+.profile-page {
+  background-color: var(--color-luxury-cream);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Web Scroll Mode */
+.view-scroll .profile-page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 5rem 2.5rem;
+  border-bottom: 1px solid rgba(86, 17, 34, 0.08);
+}
+
+@media (min-width: 1024px) {
+  .view-scroll .profile-page {
+    padding: 6rem 5rem;
+  }
+}
+
+/* PDF Page Preview Mode (Screen A4 Simulation) */
+.view-preview {
+  padding-top: 5rem;
+  padding-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.view-preview .profile-page {
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  padding: 3rem;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.12), 0 0 40px rgba(86, 17, 34, 0.02);
+  border: 1px solid rgba(86, 17, 34, 0.06);
+  border-radius: 4px;
+}
+
+/* Responsive scaling for A4 preview on screens smaller than A4 */
+@media (max-width: 840px) {
+  .view-preview {
+    gap: 1.5rem;
+    padding: 4rem 1rem 2rem 1rem;
+  }
+  
+  .view-preview .profile-page {
+    width: 95vw;
+    height: calc(95vw * 1.414);
+    min-height: calc(95vw * 1.414);
+    max-height: calc(95vw * 1.414);
+    padding: 1.5rem;
+  }
+}
+
+/* Editorial details */
+.editorial-border {
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@media (max-width: 840px) {
+  .editorial-border {
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
+
+/* Print specific styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  
+  body {
+    background-color: #ffffff !important;
+    background: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  /* Hide the UI controls when printing */
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Reset container layout */
+  .view-scroll, .view-preview {
+    padding: 0 !important;
+    display: block !important;
+    background: none !important;
+    gap: 0 !important;
+  }
+  
+  /* Force exact A4 sizes on print page by page */
+  .profile-page,
+  .view-scroll .profile-page,
+  .view-preview .profile-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    padding: 3rem !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    float: none !important;
+    position: relative !important;
+    background-color: #FAF8F5 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+  }
+
+  .editorial-border {
+    top: 1.5rem !important;
+    left: 1.5rem !important;
+    right: 1.5rem !important;
+    bottom: 1.5rem !important;
+    border: 1px solid rgba(197, 160, 89, 0.4) !important;
+  }
+}
+
+/* Custom elegant scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-luxury-sand);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-luxury-burgundy);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3c0c17;
+}
+
+/* Utilities for animations */
+.hover-zoom-img:hover {
+  transform: scale(1.03);
+}
+
+.wave-accent {
+  background: radial-gradient(circle at 50% 120%, transparent 10px, var(--color-luxury-gold) 11px, var(--color-luxury-gold) 12px, transparent 13px);
+  background-size: 20px 20px;
+}
